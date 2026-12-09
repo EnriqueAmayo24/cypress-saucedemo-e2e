@@ -1,0 +1,10 @@
+{
+  "valido": {
+    "usuario": "standard_user",
+    "clave": "secret_sauce"
+  },
+  "bloqueado": {
+    "usuario": "locked_out_user",
+    "clave": "secret_sauce"
+  }
+}
