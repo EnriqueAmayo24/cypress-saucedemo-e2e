@@ -2,14 +2,10 @@ describe("Módulo de Checkout - SauceDemo", () => {
   beforeEach(() => {
     cy.visit("/");
     cy.fixture("usuarios").then((datos) => {
-      cy.get('[data-test="username"]').type(datos.valido.usuario);
-      cy.get('[data-test="password"]').type(datos.valido.clave);
-      cy.get('[data-test="login-button"]').click();
+      cy.login(datos.valido.usuario, datos.valido.clave);
     });
 
-    cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-    cy.get('[data-test="shopping-cart-link"]').click();
-    cy.get('[data-test="checkout"]').click();
+    cy.irACheckoutConProducto();
   });
 
   it("Debe completar una compra exitosamente y mostrar el mensaje de confirmación", () => {

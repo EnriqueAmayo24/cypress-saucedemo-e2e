@@ -1,10 +1,7 @@
 describe("Módulo de Carrito de Compras - SauceDemo", () => {
     beforeEach(() => {
-        cy.visit("/");
         cy.fixture("usuarios").then((datos) => {
-            cy.get('[data-test="username"]').type(datos.valido.usuario);
-            cy.get('[data-test="password"]').type(datos.valido.clave);
-            cy.get('[data-test="login-button"]').click();
+          cy.login(datos.valido.usuario, datos.valido.clave);
         })
     });
 
